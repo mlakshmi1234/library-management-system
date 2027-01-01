@@ -1,0 +1,7 @@
+Project: Library Management System
+
+Sprint 1: Planning
+Sprint 2: User Management
+Sprint 3: Book Management
+Sprint 4: Transaction Management
+Sprint 5: Testing

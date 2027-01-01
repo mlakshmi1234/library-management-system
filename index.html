@@ -2,10 +2,41 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Library Management System</title><link rel="stylesheet" href="styles.css"></head>
 <body>
 <section id="loginScreen" class="login-screen"><div class="login-card"><div class="brand-mark">📚</div><p class="eyebrow">LIBRARY ADMINISTRATION</p><h1>Welcome back</h1><p class="muted">Sign in to manage your library.</p><form id="loginForm"><label>Username</label><input id="username" required placeholder="Enter username"><label>Password</label><input id="password" type="password" required placeholder="Enter password"><p id="loginError" class="error"></p><button class="primary full">Sign in</button></form><p class="demo-hint">Demo login: <b>admin</b> / <b>admin123</b></p></div></section>
-<div id="appScreen" class="app-shell hidden"><aside class="sidebar"><div class="side-brand"><span>📚</span><div><b>LibraDesk</b><small>Library system</small></div></div><nav><button class="nav-item active" data-page="dashboard">▦ Dashboard</button><button class="nav-item" data-page="books">▤ Book management</button><button class="nav-item" data-page="students">♙ Student management</button><button class="nav-item" data-page="transactions">⇄ Transactions</button></nav><button id="logoutBtn" class="logout">↪ Log out</button></aside>
+<div id="appScreen" class="app-shell hidden"><aside class="sidebar"><div class="side-brand"><span>📚</span><div><b>LibraDesk</b><small>Library system</small></div></div><nav><button class="nav-item active" data-page="dashboard">▦ Dashboard</button><button class="nav-item" data-page="books">▤ Book management</button><button class="nav-item" data-page="students">♙ Student management</button><button class="nav-item" data-page="transactions">⇄ Transactions</button><button class="nav-item" data-page="requirements">☷ Requirements management</button></nav><button id="logoutBtn" class="logout">↪ Log out</button></aside>
 <main class="main"><header class="topbar"><div><p class="eyebrow">LIBRARY MANAGEMENT</p><h2 id="pageTitle">Dashboard</h2></div><div class="admin-chip">● Administrator</div></header>
 <section id="dashboardPage" class="page"><div class="welcome"><div><p class="eyebrow">OVERVIEW</p><h1>Your library at a glance</h1><p class="muted">Manage books, students and borrowing activity.</p></div><div class="welcome-icon">📖</div></div><div class="stats-grid"><article class="stat-card"><span class="stat-icon blue">▤</span><p>Total copies</p><strong id="totalBooks">0</strong></article><article class="stat-card"><span class="stat-icon purple">♙</span><p>Students</p><strong id="totalStudents">0</strong></article><article class="stat-card"><span class="stat-icon orange">⇧</span><p>Books issued</p><strong id="issuedBooks">0</strong></article><article class="stat-card"><span class="stat-icon green">✓</span><p>Books available</p><strong id="availableBooks">0</strong></article></div><div class="panel"><div class="panel-heading"><div><h3>Recent transactions</h3><p class="muted">Latest borrowing activity</p></div><button class="secondary" data-goto="transactions">View all</button></div><div id="recentTransactions"></div></div></section>
 <section id="booksPage" class="page hidden"><div class="page-intro"><h1>Book management</h1><p class="muted">Add books and maintain the library catalogue.</p></div><div class="panel"><h3 id="bookFormTitle">Add a new book</h3><form id="bookForm" class="form-grid"><input type="hidden" id="bookId"><div><label>Book title</label><input id="bookTitle" required placeholder="e.g. Wings of Fire"></div><div><label>Author</label><input id="bookAuthor" required placeholder="Author name"></div><div><label>ISBN / Book code</label><input id="bookIsbn" required placeholder="e.g. BK101"></div><div><label>Number of copies</label><input id="bookCopies" type="number" min="1" value="1" required></div><div class="form-actions"><button class="primary">Save book</button><button id="cancelBookEdit" class="secondary hidden" type="button">Cancel edit</button></div></form></div><div class="panel"><div class="panel-heading"><h3>Books catalogue</h3><input id="bookSearch" class="search" placeholder="Search title, author or code..."></div><div class="table-wrap"><table><thead><tr><th>Book</th><th>Author</th><th>Code</th><th>Total</th><th>Available</th><th>Actions</th></tr></thead><tbody id="booksTable"></tbody></table></div></div></section>
 <section id="studentsPage" class="page hidden"><div class="page-intro"><h1>Student management</h1><p class="muted">Register students who can borrow library books.</p></div><div class="panel"><h3>Register a student</h3><form id="studentForm" class="form-grid"><div><label>Student name</label><input id="studentName" required placeholder="Full name"></div><div><label>Roll number</label><input id="studentRoll" required placeholder="e.g. 24CS001"></div><div class="form-actions"><button class="primary">Add student</button></div></form></div><div class="panel"><h3>Registered students</h3><div class="table-wrap"><table><thead><tr><th>Name</th><th>Roll number</th><th>Action</th></tr></thead><tbody id="studentsTable"></tbody></table></div></div></section>
 <section id="transactionsPage" class="page hidden"><div class="page-intro"><h1>Transaction management</h1><p class="muted">Issue books, record returns and review late fees.</p></div><div class="panel"><h3>Issue a book</h3><form id="issueForm" class="form-grid"><div><label>Student</label><select id="issueStudent" required></select></div><div><label>Available book</label><select id="issueBook" required></select></div><div><label>Issue date</label><input id="issueDate" type="date" required></div><div><label>Due date</label><input id="dueDate" type="date" required></div><div class="form-actions"><button class="primary">Issue book</button></div></form></div><div class="panel"><h3>Issue and return records</h3><div class="table-wrap"><table><thead><tr><th>Student</th><th>Book</th><th>Issued</th><th>Due</th><th>Status / fine</th><th>Action</th></tr></thead><tbody id="transactionsTable"></tbody></table></div><p class="muted">Demo fine rule: ₹5 per day after the due date.</p></div></section>
+
+<section id="requirementsPage" class="page hidden">
+  <div class="page-intro">
+    <h1>Requirements management</h1>
+    <p class="muted">View and organise the functional and non-functional requirements of LibraDesk.</p>
+  </div>
+  <div class="stats-grid requirements-stats">
+    <article class="stat-card"><span class="stat-icon blue">⚙</span><p>Functional requirements</p><strong id="functionalCount">10</strong></article>
+    <article class="stat-card"><span class="stat-icon purple">✓</span><p>Non-functional requirements</p><strong id="nonFunctionalCount">8</strong></article>
+    <article class="stat-card"><span class="stat-icon green">☷</span><p>Total requirements</p><strong id="totalRequirementCount">18</strong></article>
+  </div>
+  <div class="panel">
+    <div class="panel-heading">
+      <h3>Requirements list</h3>
+      <input id="requirementSearch" class="search" type="search" placeholder="Search ID, module or requirement...">
+    </div>
+    <div class="requirement-filters" role="group" aria-label="Filter requirements">
+      <button type="button" class="secondary requirement-filter active" data-filter="all">All requirements</button>
+      <button type="button" class="secondary requirement-filter" data-filter="functional">Functional</button>
+      <button type="button" class="secondary requirement-filter" data-filter="nonfunctional">Non-functional</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Type</th><th>Module / Quality</th><th>Requirement description</th></tr></thead>
+        <tbody id="requirementsTable"></tbody>
+      </table>
+    </div>
+    <p class="muted requirements-note">These entries are based on the Practicum 3 requirements document. This page is a view and search module; it does not change the requirement definitions.</p>
+  </div>
+</section>
+
 </main></div><div id="toast" class="toast"></div><script src="app.js"></script></body></html>
